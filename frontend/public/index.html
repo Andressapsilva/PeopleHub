@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#121116">
+  <title>PeopleHub — Gestão de pessoas</title>
+  <meta name="description" content="PeopleHub: sistema de gerenciamento de pessoas.">
+  <link rel="icon" type="image/webp" href="./assets/peoplehub-logo.webp">
+  <link rel="apple-touch-icon" href="./assets/peoplehub-logo.webp">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <button type="button" class="sidebar-overlay" id="fechar-menu" aria-label="Fechar menu" hidden></button>
+
+  <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
+    <a class="marca" href="#" data-ir-dashboard aria-label="PeopleHub, página inicial">
+      <img class="marca-logo" src="./assets/peoplehub-logo.webp" alt="" width="40" height="40">
+      <span class="marca-nome">People<span>Hub</span></span>
+    </a>
+
+    <p class="rotulo-menu">MENU</p>
+    <nav class="navegacao" aria-label="Principal">
+      <button type="button" class="link-navegacao" data-nav-page="dashboard" aria-label="Dashboard" title="Dashboard" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button type="button" class="link-navegacao" data-nav-page="pessoas" aria-label="Pessoas" title="Pessoas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5a6.5 6.5 0 0 1 13 0V20z"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14a5.8 5.8 0 0 1 3.5 5.3V20h-3"/></svg>
+        <span>Pessoas</span>
+      </button>
+      <button type="button" class="link-navegacao" data-nav-page="contatos" aria-label="Contatos" title="Contatos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5z"/><path d="M5 4v16M3 8h2M3 12h2M3 16h2"/><circle cx="12.5" cy="10" r="2.2"/><path d="M8.8 16.2a3.7 3.7 0 0 1 7.4 0"/></svg>
+        <span>Contatos</span>
+      </button>
+      <button type="button" class="link-navegacao" data-nav-page="configuracoes" aria-label="Configurações" title="Configurações">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9z"/></svg>
+        <span>Configurações</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-base">
+      <div class="aviso-sidebar">
+        <span class="aviso-icone" aria-hidden="true">i</span>
+        <p>Use somente dados fictícios neste ambiente acadêmico.</p>
+      </div>
+      <div class="perfil-sidebar">
+        <span class="avatar" aria-hidden="true">PH</span>
+        <span class="perfil-texto"><strong>PeopleHub</strong><small>Gestão de pessoas</small></span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="area-principal">
+    <header class="cabecalho">
+      <div class="cabecalho-inicio">
+        <button type="button" class="botao-menu" id="abrir-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <img class="logo-cabecalho" src="./assets/peoplehub-logo.webp" alt="PeopleHub" width="36" height="36">
+        <div>
+          <p class="sobretitulo">PEOPLEHUB</p>
+          <h1 id="titulo-pagina" tabindex="-1">Dashboard</h1>
+          <p class="descricao-pagina" id="descricao-pagina">Uma visão geral dos cadastros de pessoas.</p>
+        </div>
+      </div>
+      <div class="acoes-cabecalho">
+        <button type="button" class="botao-tema" data-theme-toggle aria-label="Alternar tema">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <span data-theme-label>Modo escuro</span>
+        </button>
+        <div class="perfil-cabecalho" aria-label="Perfil visual do PeopleHub">
+          <span class="avatar avatar--pequeno" aria-hidden="true">PH</span>
+          <span class="perfil-texto"><strong>PeopleHub</strong><small>Área de trabalho</small></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="conteudo" id="conteudo-principal">
+      <section class="pagina" data-pagina-view="dashboard" aria-labelledby="titulo-pagina">
+        <div class="boas-vindas">
+          <div class="boas-vindas-conteudo">
+            <span class="etiqueta-hero">GESTÃO DE PESSOAS</span>
+            <h2>Organize seus cadastros em um só lugar.</h2>
+            <p>Acompanhe os registros e mantenha as informações da sua base sempre acessíveis.</p>
+          </div>
+          <button type="button" class="botao botao-hero" data-abrir-cadastro>
+            <span aria-hidden="true">+</span> Adicionar pessoa
+          </button>
+          <span class="decoracao-hero decoracao-hero--um" aria-hidden="true"></span>
+          <span class="decoracao-hero decoracao-hero--dois" aria-hidden="true"></span>
+        </div>
+
+        <div class="grade-dashboard">
+          <article class="card card-total">
+            <div class="card-total-topo">
+              <span class="icone-card" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5a6.5 6.5 0 0 1 13 0V20z"/><path d="M16 5a3.5 3.5 0 0 1 0 6.5"/></svg>
+              </span>
+              <span class="etiqueta-dado">BASE ATUAL</span>
+            </div>
+            <p class="rotulo-metrica">Pessoas cadastradas</p>
+            <p class="valor-metrica" id="dashboard-total">Carregando...</p>
+            <p class="nota-metrica">Total informado pela API</p>
+          </article>
+
+          <article class="card card-total">
+            <div class="card-total-topo">
+              <span class="icone-card" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5z"/><path d="M5 4v16"/><circle cx="12.5" cy="10" r="2.2"/><path d="M8.8 16.2a3.7 3.7 0 0 1 7.4 0"/></svg>
+              </span>
+              <span class="etiqueta-dado">CONTATOS</span>
+            </div>
+            <p class="rotulo-metrica">Contatos cadastrados</p>
+            <p class="valor-metrica" id="dashboard-total-contatos">Carregando...</p>
+            <p class="nota-metrica">Telefones e e-mails informados pela API</p>
+          </article>
+
+          <article class="card card-atalho">
+            <div>
+              <span class="icone-card icone-card--suave" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              </span>
+              <h2>Acesso rápido</h2>
+              <p>Consulte, pesquise e atualize pessoas e seus contatos.</p>
+            </div>
+            <div class="atalhos-card">
+              <button type="button" class="link-texto" data-ir-pessoas>
+                Ir para pessoas <span aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="link-texto" data-ir-contatos>
+                Ir para contatos <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <section class="card card-recentes" aria-labelledby="titulo-recentes">
+          <div class="cabecalho-card">
+            <div>
+              <p class="sobretitulo">ATIVIDADE DA BASE</p>
+              <h2 id="titulo-recentes">Cadastros recentes</h2>
+            </div>
+            <button type="button" class="botao-link" data-ir-pessoas>Ver todas <span aria-hidden="true">→</span></button>
+          </div>
+          <ul class="lista-recentes" id="dashboard-recentes"></ul>
+          <p class="estado-dashboard" id="dashboard-vazio" hidden>Nenhuma pessoa cadastrada. Adicione o primeiro registro para começar.</p>
+          <p class="estado-dashboard estado-dashboard--erro" id="dashboard-erro" hidden>Não foi possível obter os dados da API. Tente novamente ao acessar Pessoas.</p>
+        </section>
+      </section>
+
+      <section class="pagina" data-pagina-view="pessoas" aria-labelledby="titulo-pagina" hidden>
+        <div class="titulo-secao">
+          <div>
+            <p class="sobretitulo">DIRETÓRIO</p>
+            <h2>Pessoas cadastradas</h2>
+            <p class="texto-suave">Pesquise e gerencie os registros da sua base.</p>
+          </div>
+          <button type="button" class="botao botao-primario" data-abrir-cadastro>
+            <span aria-hidden="true">+</span> Adicionar pessoa
+          </button>
+        </div>
+
+        <section class="card card-formulario" data-formulario-container aria-labelledby="titulo-formulario" hidden>
+          <div class="cabecalho-card">
+            <div>
+              <p class="sobretitulo">DADOS DO CADASTRO</p>
+              <h2 id="titulo-formulario">Nova pessoa</h2>
+            </div>
+            <span class="indicador-obrigatorios"><span aria-hidden="true">*</span> Campos obrigatórios</span>
+          </div>
+
+          <form id="form-pessoa" class="formulario" novalidate>
+            <input type="hidden" id="pessoa-id" name="id">
+            <div class="grade-formulario">
+              <div class="campo">
+                <label for="nome">Nome completo <span aria-hidden="true">*</span></label>
+                <input type="text" id="nome" name="nome" maxlength="120" autocomplete="name" aria-describedby="erro-nome" required>
+                <p class="erro-campo" id="erro-nome" data-erro-de="nome" role="alert" hidden></p>
+              </div>
+              <div class="campo">
+                <label for="cpf">CPF <span aria-hidden="true">*</span></label>
+                <input type="text" id="cpf" name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" autocomplete="off" aria-describedby="erro-cpf" required>
+                <p class="erro-campo" id="erro-cpf" data-erro-de="cpf" role="alert" hidden></p>
+              </div>
+              <div class="campo">
+                <label for="rg">RG <span aria-hidden="true">*</span></label>
+                <input type="text" id="rg" name="rg" maxlength="20" placeholder="12.345.678-9" autocomplete="off" aria-describedby="erro-rg" required>
+                <p class="erro-campo" id="erro-rg" data-erro-de="rg" role="alert" hidden></p>
+              </div>
+              <div class="campo">
+                <label for="nome_genitora">Nome da genitora <span aria-hidden="true">*</span></label>
+                <input type="text" id="nome_genitora" name="nome_genitora" maxlength="120" autocomplete="off" aria-describedby="erro-nome_genitora" required>
+                <p class="erro-campo" id="erro-nome_genitora" data-erro-de="nome_genitora" role="alert" hidden></p>
+              </div>
+            </div>
+            <div class="acoes-formulario">
+              <button type="submit" id="botao-salvar" class="botao botao-primario">Cadastrar pessoa</button>
+              <button type="button" id="botao-cancelar" class="botao botao-secundario">Cancelar</button>
+            </div>
+          </form>
+        </section>
+
+        <div id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></div>
+
+        <section class="card card-tabela" aria-labelledby="titulo-tabela">
+          <div class="barra-tabela">
+            <div>
+              <h2 id="titulo-tabela">Todos os registros</h2>
+              <p class="texto-suave">Use a busca para localizar uma pessoa por nome ou CPF.</p>
+            </div>
+            <div class="busca">
+              <label class="sr-only" for="busca-pessoas">Pesquisar por nome ou CPF</label>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+              <input type="search" id="busca-pessoas" placeholder="Buscar pessoa..." autocomplete="off">
+            </div>
+          </div>
+
+          <div class="tabela-rolagem" tabindex="0" aria-label="Tabela de pessoas; role horizontalmente para ver todas as colunas">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Nome</th>
+                  <th scope="col">CPF</th>
+                  <th scope="col">RG</th>
+                  <th scope="col">Nome da genitora</th>
+                  <th scope="col">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="corpo-tabela"></tbody>
+            </table>
+          </div>
+          <p id="estado-vazio" class="estado-vazio" hidden></p>
+          <p id="contador" class="contador" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <section class="pagina" data-pagina-view="contatos" aria-labelledby="titulo-pagina" hidden>
+        <div class="titulo-secao">
+          <div>
+            <p class="sobretitulo">COMUNICAÇÃO</p>
+            <h2>Contatos cadastrados</h2>
+            <p class="texto-suave">Gerencie telefones e e-mails vinculados às pessoas.</p>
+          </div>
+          <button type="button" class="botao botao-primario" data-abrir-contato>
+            <span aria-hidden="true">+</span> Adicionar contato
+          </button>
+        </div>
+
+        <section class="card card-formulario" data-formulario-contato aria-labelledby="titulo-form-contato" hidden>
+          <div class="cabecalho-card">
+            <div>
+              <p class="sobretitulo">DADOS DO CONTATO</p>
+              <h2 id="titulo-form-contato">Novo contato</h2>
+            </div>
+            <span class="indicador-obrigatorios"><span aria-hidden="true">*</span> Campos obrigatórios</span>
+          </div>
+
+          <form id="form-contato" class="formulario" novalidate>
+            <input type="hidden" id="contato-id" name="id">
+            <div class="grade-formulario">
+              <div class="campo">
+                <label for="contato-pessoa">Pessoa vinculada <span aria-hidden="true">*</span></label>
+                <select id="contato-pessoa" name="pessoa_id" aria-describedby="erro-contato-pessoa_id" required>
+                  <option value="">Selecione uma pessoa</option>
+                </select>
+                <p class="erro-campo" id="erro-contato-pessoa_id" data-erro-contato="pessoa_id" role="alert" hidden></p>
+              </div>
+              <div class="campo">
+                <label for="contato-tipo">Tipo <span aria-hidden="true">*</span></label>
+                <select id="contato-tipo" name="tipo" aria-describedby="erro-contato-tipo" required>
+                  <option value="telefone">Telefone</option>
+                  <option value="email">E-mail</option>
+                </select>
+                <p class="erro-campo" id="erro-contato-tipo" data-erro-contato="tipo" role="alert" hidden></p>
+              </div>
+              <div class="campo">
+                <label for="contato-descricao">Identificação</label>
+                <input type="text" id="contato-descricao" name="descricao" maxlength="60" list="sugestoes-identificacao" placeholder="Pessoal, comercial, profissional..." autocomplete="off" aria-describedby="erro-contato-descricao">
+                <datalist id="sugestoes-identificacao">
+                  <option value="Pessoal"></option>
+                  <option value="Comercial"></option>
+                  <option value="Profissional"></option>
+                </datalist>
+                <p class="erro-campo" id="erro-contato-descricao" data-erro-contato="descricao" role="alert" hidden></p>
+              </div>
+              <div class="campo">
+                <label for="contato-valor">Valor <span aria-hidden="true">*</span></label>
+                <input type="text" id="contato-valor" name="valor" maxlength="254" aria-describedby="erro-contato-valor" required>
+                <p class="erro-campo" id="erro-contato-valor" data-erro-contato="valor" role="alert" hidden></p>
+              </div>
+              <div class="campo campo--largo">
+                <label class="opcao-marcacao" for="contato-principal">
+                  <input type="checkbox" id="contato-principal" name="principal">
+                  <span>Contato principal desta pessoa para este tipo</span>
+                </label>
+              </div>
+            </div>
+            <div class="acoes-formulario">
+              <button type="submit" id="botao-salvar-contato" class="botao botao-primario">Cadastrar contato</button>
+              <button type="button" id="botao-cancelar-contato" class="botao botao-secundario">Cancelar</button>
+            </div>
+          </form>
+        </section>
+
+        <div id="mensagem-contato" class="mensagem" role="status" aria-live="polite" hidden></div>
+
+        <section class="card card-tabela" aria-labelledby="titulo-tabela-contatos">
+          <div class="barra-tabela">
+            <div>
+              <h2 id="titulo-tabela-contatos">Todos os contatos</h2>
+              <p class="texto-suave">Pesquise por pessoa, valor ou identificação e filtre por tipo.</p>
+            </div>
+            <div class="filtros-tabela">
+              <div class="busca">
+                <label class="sr-only" for="busca-contatos">Pesquisar contatos</label>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+                <input type="search" id="busca-contatos" placeholder="Buscar contato..." autocomplete="off">
+              </div>
+              <div class="filtro-select">
+                <label class="sr-only" for="filtro-tipo-contato">Filtrar por tipo</label>
+                <select id="filtro-tipo-contato">
+                  <option value="">Todos os tipos</option>
+                  <option value="telefone">Telefone</option>
+                  <option value="email">E-mail</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabela-rolagem" tabindex="0" aria-label="Tabela de contatos; role horizontalmente para ver todas as colunas">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Pessoa</th>
+                  <th scope="col">Tipo</th>
+                  <th scope="col">Valor</th>
+                  <th scope="col">Identificação</th>
+                  <th scope="col">Principal</th>
+                  <th scope="col">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="corpo-contatos"></tbody>
+            </table>
+          </div>
+          <p id="estado-vazio-contatos" class="estado-vazio" hidden></p>
+          <p id="contador-contatos" class="contador" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <section class="pagina" data-pagina-view="configuracoes" aria-labelledby="titulo-pagina" hidden>
+        <div class="titulo-secao">
+          <div>
+            <p class="sobretitulo">PREFERÊNCIAS</p>
+            <h2>Configurações</h2>
+            <p class="texto-suave">Personalize a aparência da sua área de trabalho.</p>
+          </div>
+        </div>
+        <section class="card card-configuracoes" aria-labelledby="titulo-aparencia">
+          <div class="cabecalho-card">
+            <div>
+              <p class="sobretitulo">APARÊNCIA</p>
+              <h2 id="titulo-aparencia">Tema da interface</h2>
+              <p class="texto-suave">Sua preferência fica salva neste navegador.</p>
+            </div>
+          </div>
+          <div class="opcoes-tema" role="group" aria-label="Escolha o tema">
+            <button type="button" class="opcao-tema" data-theme-value="escuro" aria-pressed="true">
+              <span class="amostra-tema amostra-tema--escuro" aria-hidden="true"></span>
+              <span><strong>Escuro</strong><small>Fundo preto e roxo</small></span>
+              <span class="marca-selecao" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="opcao-tema" data-theme-value="claro" aria-pressed="false">
+              <span class="amostra-tema amostra-tema--claro" aria-hidden="true"></span>
+              <span><strong>Claro</strong><small>Fundo branco e roxo</small></span>
+              <span class="marca-selecao" aria-hidden="true">✓</span>
+            </button>
+          </div>
+          <p class="sr-only" id="mensagem-tema" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+    </main>
+
+    <footer class="rodape">PeopleHub <span aria-hidden="true">·</span> Projeto acadêmico — utilize somente dados fictícios.</footer>
+  </div>
+
+  <dialog class="dialog-detalhes" id="dialog-detalhes" aria-labelledby="titulo-detalhes">
+    <div class="dialog-conteudo">
+      <div class="cabecalho-card">
+        <div>
+          <p class="sobretitulo">REGISTRO DE PESSOA</p>
+          <h2 id="titulo-detalhes">Detalhes do cadastro</h2>
+        </div>
+        <form method="dialog"><button type="submit" class="botao-fechar-dialog" aria-label="Fechar detalhes">×</button></form>
+      </div>
+      <dl class="detalhes-pessoa">
+        <div><dt>Nome completo</dt><dd id="detalhe-nome"></dd></div>
+        <div><dt>CPF</dt><dd id="detalhe-cpf"></dd></div>
+        <div><dt>RG</dt><dd id="detalhe-rg"></dd></div>
+        <div><dt>Nome da genitora</dt><dd id="detalhe-genitora"></dd></div>
+      </dl>
+      <form method="dialog" class="dialog-acoes"><button type="submit" class="botao botao-secundario">Fechar</button></form>
+    </div>
+  </dialog>
+
+  <dialog class="dialog-detalhes" id="dialog-contato" aria-labelledby="titulo-detalhes-contato">
+    <div class="dialog-conteudo">
+      <div class="cabecalho-card">
+        <div>
+          <p class="sobretitulo">REGISTRO DE CONTATO</p>
+          <h2 id="titulo-detalhes-contato">Detalhes do contato</h2>
+        </div>
+        <form method="dialog"><button type="submit" class="botao-fechar-dialog" aria-label="Fechar detalhes">×</button></form>
+      </div>
+      <dl class="detalhes-pessoa">
+        <div><dt>Pessoa</dt><dd id="detalhe-contato-pessoa"></dd></div>
+        <div><dt>Tipo</dt><dd id="detalhe-contato-tipo"></dd></div>
+        <div><dt>Valor</dt><dd id="detalhe-contato-valor"></dd></div>
+        <div><dt>Identificação</dt><dd id="detalhe-contato-descricao"></dd></div>
+        <div><dt>Contato principal</dt><dd id="detalhe-contato-principal"></dd></div>
+      </dl>
+      <form method="dialog" class="dialog-acoes"><button type="submit" class="botao botao-secundario">Fechar</button></form>
+    </div>
+  </dialog>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
