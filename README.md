@@ -23,6 +23,26 @@ As escolhas do projeto também refletem o objetivo de praticar conceitos estudad
 
 Ao excluir uma pessoa, seus contatos também são removidos.
 
+## Demonstração do sistema
+
+### Dashboard
+
+Visão geral dos cadastros, indicadores e atividades recentes.
+
+![Dashboard do PeopleHub](frontend/public/assets/screenshots/dashboard.png)
+
+### Gerenciamento de pessoas
+
+Listagem, pesquisa e ações disponíveis para os registros.
+
+![Gerenciamento de pessoas no PeopleHub](frontend/public/assets/screenshots/pessoas.png)
+
+### Gerenciamento de contatos
+
+Telefones e e-mails vinculados às pessoas cadastradas.
+
+![Gerenciamento de contatos no PeopleHub](frontend/public/assets/screenshots/contatos.png)
+
 ## Tecnologias utilizadas
 
 - **Backend:** PHP 8.3, sem framework.
@@ -35,7 +55,7 @@ Não há dependências de Composer ou npm para instalar. O `frontend/package.jso
 
 ## Interface
 
-O repositório inclui o logotipo em `frontend/public/assets/peoplehub-logo.webp`, mas não contém capturas de tela da aplicação.
+O repositório inclui o logotipo em `frontend/public/assets/peoplehub-logo.webp`.
 
 ## Organização do projeto
 
